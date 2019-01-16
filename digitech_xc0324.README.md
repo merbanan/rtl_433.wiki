@@ -194,7 +194,7 @@ NB As at the time of writing (Oct 2018) my browser warns
 me that the website's certificate is out of date :-(  ... but the information 
 and advice certainly isn't.
 
-* [An excellent helper, in French](https://enavarro.me/ajouter-un-decodeur-ask-a-rtl_433.html)
+* [An excellent helper, in French](https://enavarro.eu/ajouter-un-decodeur-ask-a-rtl_433.html)
 
 5 - The **Audacity** project website. Audacity is great software for looking at
 the waveform of individual saved ".cu8" test files. As explained (with
