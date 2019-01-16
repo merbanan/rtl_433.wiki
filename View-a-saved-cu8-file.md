@@ -167,7 +167,7 @@ then opens the (temporary) files it has created using PulseView.
 
 To invoke it you just enter the following :
 ```bash
-tests/open-sigrok.sh <path to the cu8 file>
+tests/sigrok-open.sh <path to the cu8 file>
 ```
 
 Of course, you have to have installed pulseview first.  On my Raspberry Pi, with
