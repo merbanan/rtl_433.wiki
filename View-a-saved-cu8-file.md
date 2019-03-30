@@ -11,7 +11,7 @@ different options that are available:
 
 * Audacity : an open source audio editor, is a "traditional" suggestion for 
   viewing the waveform of a signal.
-* sigrok / pulseview : a more recent option.  `rtl_433/tests` includes a script
+* sigrok / pulseview : a more recent option.  `rtl_433/examples` includes a script
   (`sigrok-open.sh`) which will convert a cu8 file into the correct format(s)
   and then open the temporary files in pulseview for you.
 * IQ Spectrogram : an online option that you can use from a browser, without 
@@ -161,13 +161,13 @@ The wiki contains links to the [sigrok downloads page](https://sigrok.org/wiki/D
 which provides instructions for numerous options for obtaining and installing 
 PulseView on different hardware and Operating System combinations.
 
-In the `rtl_433/tests/` directory there is a script, `sigrok-open.sh` which uses `rtl_433` 
+In the `rtl_433/examples/` directory there is a script, `sigrok-open.sh` which uses `rtl_433` 
 to manipulate a saved cu8 file, convert it into the format(s) expected by PulseView, and
 then opens the (temporary) files it has created using PulseView.
 
 To invoke it you just enter the following :
 ```bash
-tests/sigrok-open.sh <path to the cu8 file>
+examples/sigrok-open.sh <path to the cu8 file>
 ```
 
 Of course, you have to have installed pulseview first.  On my Raspberry Pi, with
