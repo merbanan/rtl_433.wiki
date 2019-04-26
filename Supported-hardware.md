@@ -21,3 +21,16 @@ This very cheap module (5$) is branded as "Digoo". You can probably find it with
 https://www.aliexpress.com/item/Digoo-DG-R8B-433MHz-Wireless-Outdoor-Digital-Hygrometer-Thermometer-Weather-Station-Sensor-for-DG-TH3330/32862965011.html
 
 It can be configured on 3 different channels, but has an "id".
+
+# Digoo DG-HOSA
+
+Cheap 433Hz button
+
+https://www.aliexpress.com/item/DIGOO-DG-HOSA-Wireless-Remote-DoorBell-Button-For-433MHz-Home-Security-Alarm-Systems/32819858949.html?spm=a2g0s.9042311.0.0.51414c4dBgE8AI
+
+You will receive a few time this message
+	{"time" : "2019-04-26 11:37:25", "model" : "Akhan 100F14 remote keyless entry", "id" : 699358, "data" : "0x1 (Lock)"}
+
+You receive sometime this message at the end
+	{"time" : "2019-04-26 11:37:25", "model" : "Smoke detector GS 558", "id" : 15850, "unit" : 21, "learn" : 0, "code" : "87bd55"}
+
