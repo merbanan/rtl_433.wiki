@@ -1,6 +1,26 @@
 # MQTT
 
-## How to forward received sensors messages to MQTT on Linux ?
+## How to forward received sensors messages to MQTT on Linux?
+
+rtl_433 -F "mqtt://mqtt.yourserver.com,events=/test/a,devices=/test/b"
+
+Exemple
+
+	/test/a {"time":"2019-05-09 23:51:27","model":"HIDEKI TS04 sensor","rc":2,"channel":4,"battery":"OK","temperature_C":12.2,"humidity":57,"mic":"CRC"}
+	/test/b/HIDEKI_TS04_sensor/4/rc 2
+	/test/b/HIDEKI_TS04_sensor/4/channel 4
+	/test/b/HIDEKI_TS04_sensor/4/battery OK
+	/test/b/HIDEKI_TS04_sensor/4/temperature_C 12.200000
+	/test/b/HIDEKI_TS04_sensor/4/humidity 57
+	/test/b/HIDEKI_TS04_sensor/4/mic CRC
+
+You can use mosquitto to see the received messages.
+
+mosquitto_sub -v -h mqtt.yourserver.com -p 1883 -t '/test/a/#' -t '/test/b/#'
+
+
+
+## How to forward received sensors messages to MQTT on Linux (Old way)?
 
 Install mosquitto-clients (apt-get install mosquitto-clients)
 
