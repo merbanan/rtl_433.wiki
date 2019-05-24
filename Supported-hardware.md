@@ -22,6 +22,22 @@ https://www.aliexpress.com/item/Digoo-DG-R8B-433MHz-Wireless-Outdoor-Digital-Hyg
 
 It can be configured on 3 different channels, but has an "id".
 
+## Prologue Temperature/Humidity
+
+Found under several different brands such as Avidsen (http://www.bazarcanarias.es/6622-7607-large/estacion-meteorologica-avidsen-617225.jpg) or Daniu (https://www.aliexpress.com/item/32854982956.html?spm=a2g0s.9042311.0.0.4a254c4dftWI8F).
+
+Just keep in mind that according to the comment from 23 Apr 2018 10:07 at https://www.aliexpress.com/i/32856115978.html, in some sensors with the same case as the models above can hide a contain a Nexus sensor.
+
+Some models do not include humidity sensor, and in that case the reading seems to be always 27.
+
+With humidity sensor:
+
+	{"time" : "2019-05-24 00:20:54", "model" : "Prologue sensor", "id" : 5, "rid" : 149, "channel" : 3, "battery" : "OK", "button" : 0, "temperature_C" : 25.400, "humidity" : 34}
+
+Without it:
+
+	{"time" : "2019-05-24 00:20:42", "model" : "Prologue sensor", "id" : 5, "rid" : 226, "channel" : 2, "battery" : "OK", "button" : 0, "temperature_C" : 23.800, "humidity" : 27}
+
 # Digoo DG-HOSA
 
 Cheap 433Hz button
