@@ -26,7 +26,7 @@ It can be configured on 3 different channels, but has an "id".
 
 Found under several different brands such as Avidsen (http://www.bazarcanarias.es/6622-7607-large/estacion-meteorologica-avidsen-617225.jpg) or Daniu (https://www.aliexpress.com/item/32854982956.html?spm=a2g0s.9042311.0.0.4a254c4dftWI8F).
 
-Just keep in mind that according to the comment from 23 Apr 2018 10:07 at https://www.aliexpress.com/i/32856115978.html, in some sensors with the same case as the models above can hide a contain a Nexus sensor.
+Just keep in mind that according to the comment from 23 Apr 2018 10:07 at https://www.aliexpress.com/i/32856115978.html, some sensors with the same case as the models above can contain in fact a Nexus sensor, so check with the seller, if you don't stick to the aliexpress link at the first paragraph.
 
 Some models do not include humidity sensor, and in that case the reading seems to be always 27.
 
