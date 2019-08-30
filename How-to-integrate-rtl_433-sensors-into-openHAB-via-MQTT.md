@@ -1,12 +1,12 @@
 # Integrate rtl_433 sensors into [openHAB](http://openhab.org) via MQTT
-Since rtl_433 has now the ability to direct publish sensor data to a MQTT broker, it's reasonable easy to integrate with MQTT enabled automation solutions.
+Since rtl_433 has now the ability to direct publish sensor data to a MQTT broker, it's reasonable easy to integrate with MQTT-enabled automation solutions.
 
 This HowTo could serve as a blueprint how to integrate two different types of sensors into home automation solution [openHAB](https://www.openhab.org/)
 
-We focus here on the rtl_433 side and assume your are familiar with openHAB and it's basic concepts (`Things, Channels, Items ...` ?) and that you have a MQTT broker (preferably Mosquitto) yet running. 
+We focus here on the rtl_433 side and assume your are familiar with [openHAB](https://www.openhab.org/) and it's basic concepts (`Things, Channels, Items ...`) and that you have a MQTT broker (preferably Mosquitto) yet running. 
 
 ## 1. Getting the devices received by rtl_433
-When starting with rtl_433 the first thing probably is to check, if the device is already "known" to rtl_433 and has decoder implemented.
+When starting with rtl_433 the first thing probably is to check, if the device is already "known" to rtl_433 and has a dedicated decoder implemented.
 If so, we can simply read values from this device by specifying the right procol.
 
 As an example of this kind of devices we use a `Globaltronic GT-WT02`, a simple temperature/humidity transmitter sold with different weather stations.
@@ -24,10 +24,10 @@ Channel   : 1            Battery   : OK            Button    : 0             Tem
 ^CSignal caught, exiting!
 ```
 
-The second type of device is not directly supported by the rtl_433 and has not built-in decoder yer.
+The second type of device is not directly supported by the rtl_433 and has not built-in decoder yet.
 Fortunately, many of such devices can be decoded by a so-called "flex decoder" though.
 
-Our example here is a cheap EV1527-base motion detector. To get notifications from it, we specify a this:
+Our example here is a cheap EV1527-base motion detector. To get notifications from it, we specify a _flex decoder specification_ like this:
 
 `-R 0 -X n=EV1527-PIR,m=OOK_PWM,s=400,l=1200,g=1500,r=12000,repeats>=4,rows=25,unique`
 
@@ -44,7 +44,7 @@ time      : 2019-08-30 14:00:39
 model     : in=EV1527-PIR count     : 25           num_rows  : 25            len       : 25            data      : 1234567
 ^CSignal caught, exiting!
 ```
-Good. The "unsupported" device can be received too.
+Good. Messages from "unsupported" motion detector can be received too.
 
 ## 2. Publish output to MQTT
 MQTT is the "swiss army knife" to integrate IoT components via simple attribute/value peers ("topics"). These topics are _published_ to a "MQTT broker".
@@ -55,7 +55,7 @@ We choose the MQTT output by the `-F mqtt://....` option, e.g.:
 
 `-F mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/`
 
-and check, if the output is sent to the broker we start rtl_433:
+and check, if the output is sent to the broker:
 
 ```
 #rtl_433 -R 0 -X i"n=EV1527-PIR,m=OOK_PWM,s=400,l=1200,g=1500,r=12000,repeats>=4,rows=25,unique" -c x -F mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/
@@ -65,7 +65,7 @@ Tuned to 433.920MHz.
 MQTT Connected...
 MQTT Connection established.
 ```
-_second terminal:_
+On a second terminal screen we subscribe to `sensors/#` to observe incoming topics starting with "`sensors/`":
 
 ```
 # mosquitto_sub -v -t sensors/#
@@ -78,11 +78,11 @@ sensors/rtl_433//data 1234567
 Well - works too. We get topics created for our motion sensor....
 
 ## 3. Prettyfying the output
-To simplify the consumption of the published content by openHAB (as well as for any other MQTT client) it helps a lot, if we format the topics slightly.
+To simplify the consumption of the published content by openHAB (as well as for by other MQTT clients) it helps a lot, if we slightly modify or format the topics:
 
 `-F mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/P[protocol:255]/C[channel:0] -M newmodel -M protocol`
 
-_Meanings:_
+This does the following:
 
 `-M newmodel` ... use revised model names and MQTT topics (will become default some day)
 
@@ -92,11 +92,12 @@ _Meanings:_
 
 `[channel:0]`... placeholder for the channel id if defined, otherwise set to "0"
 
-Put this all together, we get: 
+Put this all together in one command line gives us: 
 
-`rtl_433 -R 25 -X i"n=EV1527-PIR,m=OOK_PWM,s=400,l=1200,g=1500,r=12000,repeats>=4,rows=25,unique" -c x -F mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/P[protocol:255]/C[channel:0] -M newmodel -M protocol`
-
-which gives these pretty topics at the broker:
+```
+rtl_433 -R 25 -X i"n=EV1527-PIR,m=OOK_PWM,s=400,l=1200,g=1500,r=12000,repeats>=4,rows=25,unique" -c x -F mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/P[protocol:255]/C[channel:0] -M newmodel -M protocol
+```
+which generates these pretty topics at the broker:
 
 ```
 # mosquitto_sub -v -t sensors/#
