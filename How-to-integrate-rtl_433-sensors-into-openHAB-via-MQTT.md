@@ -175,6 +175,9 @@ You may have noticed the two `get=` statements in the flex decoder added compare
 `get=@0:{1}:command:[0:OPEN 1:OPEN]` 	# This adds a command"-topic to always `OPEN` to assist openHAB integration
 
 ## 7. Make rtl_433 controlled by systemd
+You certainly want to have rtl_433 startet automatically every time your system reboots.
+This can be done by letting it being controlled by systemd.
+
 Create the _/etc/systemd/system/rtl_433-mqtt.service_ with that content:
 
 ```
@@ -236,7 +239,7 @@ Number Temp1 	"Temperature [%.1f °C]" <temperature>   { channel="mqtt:topic:OGV
 Number Hum1 	"Humidity [%d %%rH]"  	<humidity> 	{ channel="mqtt:topic:OGV-MQTT:RTL_433:hum"}
 Switch Bat1 	"Battery o.k."  			{ channel="mqtt:topic:OGV-MQTT:RTL_433:batt"}
 
-Contact Motion1 "Bewegung" 		<lock>		{ channel="mqtt:topic:OGV-MQTT:RTL_433:motion1", expire="10s, state=CLOSED" }
+Contact Motion1 "Motion" 		<lock>		{ channel="mqtt:topic:OGV-MQTT:RTL_433:motion1", expire="10s, state=CLOSED" }
 ```
 ## 8. Observe the log
 Start the openHAB logviewer and look for the just created items getting populated:
