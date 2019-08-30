@@ -175,9 +175,9 @@ decoder {
 ```
 You may have noticed the two `get=` statements in the flex decoder which have been added compared to the former command line. This is the idea behind:
 
-`get=@0:{25}:channel:[1234567:10 2345678:20]` sets a[channel]-token to `10 `or `20 `based on the unique EV1527-ID in the data
+`get=@0:{25}:channel:[1234567:10 2345678:20]` sets a `channel`-token to `10 `or `20` based on the unique EV1527-ID in the data
 
-`get=@0:{1}:command:[0:OPEN 1:OPEN]` adds a command"-topic with value always set to `OPEN` to assist openHAB integration
+`get=@0:{1}:command:[0:OPEN 1:OPEN]` adds a `command`-topic with value always set to `OPEN` to assist openHAB integration
 
 ## 7. Make rtl_433 controlled by systemd
 You certainly want to have rtl_433 starting automatically every time your system boots.
