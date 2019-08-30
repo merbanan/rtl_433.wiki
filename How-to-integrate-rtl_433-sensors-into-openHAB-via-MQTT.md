@@ -78,7 +78,7 @@ sensors/rtl_433//data 1234567
 Well - works too. We get topics created for our motion sensor....
 
 ## 3. Prettifying the output
-To simplify the consumption of the published content by openHAB (as well as for by other MQTT clients) it helps a lot, if we slightly modify or format the topics:
+To simplify the consumption of the published content by openHAB (as well as by other MQTT clients) it helps a lot, if we slightly modify or format the topics:
 
 ```
 -F mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/P[protocol:255]/C[channel:0] -M newmodel -M protocol
