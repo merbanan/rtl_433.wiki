@@ -75,7 +75,7 @@ sensors/rtl_433//num_rows 25
 sensors/rtl_433//len 25
 sensors/rtl_433//data 1234567
 ```
-Well - works too. We get topics created for out motion sensor....
+Well - works too. We get topics created for our motion sensor....
 
 ## 3. Prettyfying the output
 To simplify the consumption of the published content by openHAB (as well as for any other MQTT client) it helps a lot, if we format the topics slightly.
