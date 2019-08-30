@@ -47,10 +47,11 @@ model     : in=EV1527-PIR count     : 25           num_rows  : 25            len
 Good. The "unsupported" device can be received too.
 
 ## 2. Publish output to MQTT
-MQTT is the "swiss army knife" to integrate IoT components via simple attribute/value peers ("topics") which can be _published_ to a "MQTT broker".
-Clients interested in these topics can _subscribe_ to them. Rtl_433 supports direct MQTT publish for while now.
+MQTT is the "swiss army knife" to integrate IoT components via simple attribute/value peers ("topics"). These topics are _published_ to a "MQTT broker".
 
-This can be done by choosing MQTT output by the `-F mqtt://....`option, e.g.:
+Clients interested in these topics can _subscribe_ to them.
+
+We choose the MQTT output by the `-F mqtt://....` option, e.g.:
 
 `-F mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/`
 
