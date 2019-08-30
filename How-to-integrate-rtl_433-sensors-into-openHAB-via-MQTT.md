@@ -233,10 +233,10 @@ _Hint: You might need to restart the MQTT binding at this point._
 Now we are going to link the configred channels to the real items we can use in rules or UI's:
 ```
 Number Temp1 	"Temperature [%.1f °C]" <temperature>   { channel="mqtt:topic:OGV-MQTT:RTL_433:temp"}
-Number Hum1 	"Humidity [%d %%rH]"  	<humidity> 		{ channel="mqtt:topic:OGV-MQTT:RTL_433:hum"}
-Switch Bat1 	"Battery o.k."  						{ channel="mqtt:topic:OGV-MQTT:RTL_433:batt"}
+Number Hum1 	"Humidity [%d %%rH]"  	<humidity> 	{ channel="mqtt:topic:OGV-MQTT:RTL_433:hum"}
+Switch Bat1 	"Battery o.k."  			{ channel="mqtt:topic:OGV-MQTT:RTL_433:batt"}
 
-Contact Motion1 "Bewegung" 				<lock> 			{ channel="mqtt:topic:OGV-MQTT:RTL_433:motion1", expire="10s, state=CLOSED" }
+Contact Motion1 "Bewegung" 		<lock>		{ channel="mqtt:topic:OGV-MQTT:RTL_433:motion1", expire="10s, state=CLOSED" }
 ```
 ## 8. Observe the log
 Start the openHAB logviewer and look for the just created items getting populated:
@@ -247,3 +247,5 @@ Start the openHAB logviewer and look for the just created items getting populate
 2019-08-30 15:18:00.555 [vent.ItemStateChangedEvent] - Motion1 changed from CLOSED to OPEN
 2019-08-30 15:18:11.470 [vent.ItemStateChangedEvent] - Motion1 changed from OPEN to CLOSED
 ```
+
+Have fun ;-)
