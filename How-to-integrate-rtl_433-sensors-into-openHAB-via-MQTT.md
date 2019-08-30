@@ -134,14 +134,15 @@ Channel == 3 (set by the tiny switch at the back of the sensor)
 Temperature == 28.4 degree celsius
 
 ## 4. Convert the settings to a configuration file
-The command line got pretty long meanwhile. This is not easy to read and to change if needed.
+The command line got pretty long meanwhile. This is neither easy to read nor to change if needed.
 
 Luckily we can put all that configuration stuff into a configuration file.
-A sample is provided with the rtl_433.
-Rtl_433 is looking for it (`rtl_433.conf`) by default in different locations.
-If we put our configfile in one of these default locations, we even don't need to specify it at launch - otherwise you can pass it by the `-c <configfile>`.
+A sample is provided along with the rtl_433.
 
-We copy the config file example to _/etc/rtl_433/rtl_433.conf_ :
+Rtl_433 is looking for it (`rtl_433.conf`) by default in different locations.
+If we put our configfile in one of these default locations, we even don't need to specify the file at launch, rtl_433 will honor it. If you store it somewhere else or use a different name you can pass it by the `-c <path/configfile>`.
+
+Let's copy the sample config file to _/etc/rtl_433/rtl_433.conf_ :
 
 `cp conf/rtl_433.example.conf /etc/rtl_433/rtl_433.conf`
 
@@ -172,15 +173,15 @@ decoder {
         unique
 }
 ```
-You may have noticed the two `get=` statements in the flex decoder added compared to the former command line:
+You may have noticed the two `get=` statements in the flex decoder which have been added compared to the former command line. This is the idea behind:
 
-`get=@0:{25}:channel:[1234567:10 2345678:20]` This sets the [channel]-token to 10 or 20 based on the unique ID in the data
+`get=@0:{25}:channel:[1234567:10 2345678:20]` sets a[channel]-token to `10 `or `20 `based on the unique EV1527-ID in the data
 
-`get=@0:{1}:command:[0:OPEN 1:OPEN]` 	 This adds a command"-topic to always `OPEN` to assist openHAB integration
+`get=@0:{1}:command:[0:OPEN 1:OPEN]` adds a command"-topic with value always set to `OPEN` to assist openHAB integration
 
 ## 7. Make rtl_433 controlled by systemd
-You certainly want to have rtl_433 startet automatically every time your system reboots.
-This can be done by let it being controlled by systemd.
+You certainly want to have rtl_433 starting automatically every time your system boots.
+Systemd can do this for us...
 
 Create the _/etc/systemd/system/rtl_433-mqtt.service_ with that content:
 
@@ -205,9 +206,9 @@ Start the service:
 `#systemctl start rtl_433-mqtt.service`
 
 ## 6. Create your openHAB MQTT things
-In the openHAB thing configuration, we create a MQTT bridge definition along with channels matching our MQTT topics from above:
+In the openHAB thing configuration folder, we create a MQTT bridge definition along with channels matching our MQTT topics from above:
 
-_/etc/openhab2/thngs/mqtt.things:_
+_/etc/openhab2/things/mqtt.things:_
 
 ```
 Bridge mqtt:broker:MY-MQTT "MQTT Broker" @ "Central functions" [
@@ -230,14 +231,15 @@ Bridge mqtt:broker:MY-MQTT "MQTT Broker" @ "Central functions" [
     }
 }
 ```
-Now you likely see, why we issued a `command==OPEN` for our motion detector:
-The motion1-channel is of type `contact` which supports just the two states `OPEN` and `CLOSED`.
-Diretly sending `OPEN` makes it easy to configure without any further logic to translate other values to `OPEN`.
+Now you likely see, why we publish a `command==OPEN` when motion is detected:
 
-_Hint: You might need to restart the MQTT binding at this point._ 
+The motion1-channel is of type `contact` which supports just the two states `OPEN` and `CLOSED`.
+Diretly sending `OPEN` makes it easy to configure without any further logic to translate (see: [transformations](https://www.openhab.org/addons/bindings/mqtt.generic/#incoming-value-transformation)) other values to `OPEN`.
+
+_You might need to restart the MQTT binding at this point._ 
 
 ## 7. Configure the matching openHAB items
-Now we are going to link the configred channels to the real items we can use in rules or UI's:
+Now we are going to link the configured channels to the real items which we can use in rules or UI's:
 ```
 Number Temp1 	"Temperature [%.1f °C]" <temperature>   { channel="mqtt:topic:MY-MQTT:RTL_433:temp"}
 Number Hum1 	"Humidity [%d %%rH]"  	<humidity> 	{ channel="mqtt:topic:MY-MQTT:RTL_433:hum"}
