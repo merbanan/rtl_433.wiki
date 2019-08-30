@@ -135,7 +135,7 @@ The command line got pretty long meanwhile. This is not easy to read and to chan
 Luckily we can put all that configuration stuff into a configuration file.
 A sample is provided with the rtl_433.
 Rtl_433 is looking for it (`rtl_433.conf`) by default in different locations.
-If we put our configfile in one of these defaul locations, we even don't need to specify it at launch - otherwise you can pass it by the `-c <configfile>`.
+If we put our configfile in one of these default locations, we even don't need to specify it at launch - otherwise you can pass it by the `-c <configfile>`.
 
 We copy the config file example to _/etc/rtl_433/rtl_433.conf_ :
 
@@ -170,13 +170,13 @@ decoder {
 ```
 You may have noticed the two `get=` statements in the flex decoder added compared to the former command line:
 
-`get=@0:{25}:channel:[1234567:10 2345678:20]` # This sets the [channel]-token to 10 or 20 based on the unique ID in the data
+`get=@0:{25}:channel:[1234567:10 2345678:20]` This sets the [channel]-token to 10 or 20 based on the unique ID in the data
 
-`get=@0:{1}:command:[0:OPEN 1:OPEN]` 	# This adds a command"-topic to always `OPEN` to assist openHAB integration
+`get=@0:{1}:command:[0:OPEN 1:OPEN]` 	 This adds a command"-topic to always `OPEN` to assist openHAB integration
 
 ## 7. Make rtl_433 controlled by systemd
 You certainly want to have rtl_433 startet automatically every time your system reboots.
-This can be done by letting it being controlled by systemd.
+This can be done by let it being controlled by systemd.
 
 Create the _/etc/systemd/system/rtl_433-mqtt.service_ with that content:
 
