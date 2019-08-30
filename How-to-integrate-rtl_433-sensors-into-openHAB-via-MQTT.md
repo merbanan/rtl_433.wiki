@@ -32,16 +32,16 @@ Our example here is a cheap EV1527-base motion detector. To get notifications fr
 `-R 0 -X n=EV1527-PIR,m=OOK_PWM,s=400,l=1200,g=1500,r=12000,repeats>=4,rows=25,unique`
 
 ```
-# rtl_433 -R 0 -X i"n=EV1527-PIR,m=OOK_PWM,s=400,l=1200,g=1500,r=12000,repeats>=4,rows=25,unique"
+# rtl_433 -R 0 -X "n=EV1527-PIR,m=OOK_PWM,s=400,l=1200,g=1500,r=12000,repeats>=4,rows=25,unique"
 <---OUTPUT OMITTED>
 Tuner gain set to Auto.
 Tuned to 433.920MHz.
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 time      : 2019-08-30 14:00:30
-model     : in=EV1527-PIR count     : 25           num_rows  : 25            len       : 25            data      : 1234567
+model     : EV1527-PIR count     : 25           num_rows  : 25            len       : 25            data      : 1234567
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 time      : 2019-08-30 14:00:39
-model     : in=EV1527-PIR count     : 25           num_rows  : 25            len       : 25            data      : 1234567
+model     : EV1527-PIR count     : 25           num_rows  : 25            len       : 25            data      : 1234567
 ^CSignal caught, exiting!
 ```
 Good. Messages from "unsupported" motion detector can be received too.
@@ -58,7 +58,7 @@ We choose the MQTT output by the `-F mqtt://....` option, e.g.:
 and check, if the output is sent to the broker:
 
 ```
-#rtl_433 -R 0 -X i"n=EV1527-PIR,m=OOK_PWM,s=400,l=1200,g=1500,r=12000,repeats>=4,rows=25,unique" -c x -F mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/
+#rtl_433 -R 0 -X "n=EV1527-PIR,m=OOK_PWM,s=400,l=1200,g=1500,r=12000,repeats>=4,rows=25,unique" -F mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/
 <---OUTPUT OMITTED--->
 Tuner gain set to Auto.
 Tuned to 433.920MHz.
@@ -97,7 +97,7 @@ This does the following:
 Put this all together in one command line gives us: 
 
 ```
-rtl_433 -R 25 -X i"n=EV1527-PIR,m=OOK_PWM,s=400,l=1200,g=1500,r=12000,repeats>=4,rows=25,unique" -c x -F mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/P[protocol:255]/C[channel:0] -M newmodel -M protocol
+rtl_433 -R 25 -X "n=EV1527-PIR,m=OOK_PWM,s=400,l=1200,g=1500,r=12000,repeats>=4,rows=25,unique" -F mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/P[protocol:255]/C[channel:0] -M newmodel -M protocol
 ```
 which generates these pretty topics at the broker:
 
