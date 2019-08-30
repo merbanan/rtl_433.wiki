@@ -7,10 +7,10 @@ We focus here on the rtl_433 side and assume your are familiar with [openHAB](ht
 
 ## 1. Getting the devices received by rtl_433
 When starting with rtl_433 the first thing probably is to check, if the device is already "known" to rtl_433 and has a dedicated decoder implemented.
-If so, we can simply read values from this device by specifying the right procol.
+If so, we can simply read values from this device by specifying the right protocol.
 
 As an example of this kind of devices we use a `Globaltronic GT-WT02`, a simple temperature/humidity transmitter sold with different weather stations.
-To gather data from it, we can simply start `rtl_433` while specifying the right protcol to receive - `-R 25` in this case:
+To gather data from it, we can simply start `rtl_433` while specifying the right protocol to receive - `-R 25` in this case:
 
 ```
 # rtl_433 -R 25
@@ -24,7 +24,7 @@ Channel   : 1            Battery   : OK            Button    : 0             Tem
 ^CSignal caught, exiting!
 ```
 
-The second type of device is not directly supported by the rtl_433 and has not built-in decoder yet.
+The second type of device is not directly supported by the rtl_433 and has none built-in decoder yet.
 Fortunately, many of such devices can be decoded by a so-called "flex decoder" though.
 
 Our example here is a cheap EV1527-base motion detector. To get notifications from it, we specify a _flex decoder specification_ like this:
@@ -77,7 +77,7 @@ sensors/rtl_433//data 1234567
 ```
 Well - works too. We get topics created for our motion sensor....
 
-## 3. Prettyfying the output
+## 3. Prettifying the output
 To simplify the consumption of the published content by openHAB (as well as for by other MQTT clients) it helps a lot, if we slightly modify or format the topics:
 
 ```
