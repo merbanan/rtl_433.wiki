@@ -227,10 +227,11 @@ Bridge mqtt:broker:MY-MQTT "MQTT Broker" @ "Central functions" [
 {
     Thing topic RTL_433 "433MHz receiver" @ "Central functions"  {
       Channels:
-          Type number : temp  	[ stateTopic="sensors/rtl_433/P25/C3/temperature_C" ]
-          Type number : hum   	[ stateTopic="sensors/rtl_433/P25/C3/humidity" ]
-          Type switch : batt  	[ stateTopic="sensors/rtl_433/P25/C3/battery_ok"]
-          Type contact: motion1 [ stateTopic="sensors/rtl_433/P255/C10/command" ]
+          Type number : temp  	       [ stateTopic="sensors/rtl_433/P25/C3/temperature_C" ]
+          Type number : hum   	       [ stateTopic="sensors/rtl_433/P25/C3/humidity" ]
+          Type switch : batt  	       [ stateTopic="sensors/rtl_433/P25/C3/battery_ok"]
+          Type contact: motion1        [ stateTopic="sensors/rtl_433/P255/C10/command" ]
+          Type datetime: motion1_time  [ stateTopic="sensors/rtl_433/P255/C10/time" ]
     }
 }
 ```
@@ -249,6 +250,7 @@ Number Hum1 	"Humidity [%d %%rH]"  	<humidity> 	{ channel="mqtt:topic:MY-MQTT:RT
 Switch Bat1 	"Battery o.k."  			{ channel="mqtt:topic:MY-MQTT:RTL_433:batt"}
 
 Contact Motion1 "Motion" 		<lock>		{ channel="mqtt:topic:MY-MQTT:RTL_433:motion1", expire="10s, state=CLOSED" }
+DateTime Motion1_time "last detection"  <motion>        { channel="mqtt:topic:OGV-MQTT:RTL_433:motion1_time" }
 ```
 ## 8. Observe the log
 Start the openHAB logviewer and look for the just created items getting populated:
