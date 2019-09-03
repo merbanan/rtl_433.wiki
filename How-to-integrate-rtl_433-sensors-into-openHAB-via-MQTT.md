@@ -81,7 +81,7 @@ Well - works too. We get topics created for our motion sensor....
 To simplify the consumption of the published content by openHAB (as well as by other MQTT clients) it helps a lot, if we slightly modify or format the topics:
 
 ```
--F mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/P[protocol:255]/C[channel:0] -M newmodel -M protocol
+-F mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/P[protocol:255]/C[channel:0] -M newmodel -M protocol -M time:iso
 ```
 
 This does the following:
@@ -94,16 +94,18 @@ This does the following:
 
 `[channel:0]`... placeholder for the channel id if defined, otherwise set to "0"
 
+`-M time:iso` ... generate time topics which can be directly send to openHAB's `DateTime`items
+
 Put this all together in one command line gives us: 
 
 ```
-rtl_433 -R 25 -X "n=EV1527-PIR,m=OOK_PWM,s=400,l=1200,g=1500,r=12000,repeats>=4,rows=25,unique" -F mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/P[protocol:255]/C[channel:0] -M newmodel -M protocol
+rtl_433 -R 25 -X "n=EV1527-PIR,m=OOK_PWM,s=400,l=1200,g=1500,r=12000,repeats>=4,rows=25,unique" -F mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/P[protocol:255]/C[channel:0] -M newmodel -M protocol -M time:iso
 ```
 which generates these pretty topics at the broker:
 
 ```
 # mosquitto_sub -v -t sensors/#
-sensors/rtl_433/P25/C3/time 2019-08-30 14:23:25
+sensors/rtl_433/P25/C3/time 2019-08-30T14:23:25
 sensors/rtl_433/P25/C3/protocol 25
 sensors/rtl_433/P25/C3/id 20
 sensors/rtl_433/P25/C3/channel 3
@@ -112,12 +114,12 @@ sensors/rtl_433/P25/C3/button 0
 sensors/rtl_433/P25/C3/temperature_C 28.400000
 sensors/rtl_433/P25/C3/humidity 38.000000
 sensors/rtl_433/P25/C3/mic CHECKSUM
-sensors/rtl_433/P255/C0/time 2019-08-30 14:23:25
+sensors/rtl_433/P255/C0/time 2019-08-30T14:23:25
 sensors/rtl_433/P255/C0/count 25
 sensors/rtl_433/P255/C0/num_rows 25
 sensors/rtl_433/P255/C0/len 1
 sensors/rtl_433/P255/C0/data 8
-sensors/rtl_433/P255/C0/time 2019-08-30 14:23:26
+sensors/rtl_433/P255/C0/time 2019-08-30T14:23:26
 sensors/rtl_433/P255/C0/count 25
 sensors/rtl_433/P255/C0/num_rows 25
 sensors/rtl_433/P255/C0/len 25
@@ -149,8 +151,9 @@ Let's copy the sample config file to _/etc/rtl_433/rtl_433.conf_ :
 and add, uncomment and/or modify the following lines:
 
 ```
-# to get the "protocol"-token available in output
-report_meta protocol 
+# to get the "protocol"-token available in output and set the time output to ISO
+report_meta protocol
+report_meta time:iso
 
 # specify MQTT output and formatting
 output mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/P[protocol:255]/C[channel:0]
