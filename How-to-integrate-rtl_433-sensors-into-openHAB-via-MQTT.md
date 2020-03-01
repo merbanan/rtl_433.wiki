@@ -1,12 +1,12 @@
 # Integrate rtl_433 sensors into [openHAB](http://openhab.org) via MQTT
-Since rtl_433 has now the ability to direct publish sensor data to a MQTT broker, it's reasonable easy to integrate with MQTT-enabled automation solutions.
+Since rtl_433 now has the ability to directly publish sensor data to a MQTT broker, it's reasonably easy to integrate with MQTT-enabled automation solutions.
 
-This HowTo could serve as a blueprint how to integrate two different types of sensors into home automation solution [openHAB](https://www.openhab.org/)
+This HowTo could serve as a blueprint for integrating two different types of sensors into home automation solution [openHAB](https://www.openhab.org/)
 
-We focus here on the rtl_433 side and assume your are familiar with [openHAB](https://www.openhab.org/) and it's basic concepts (`Things, Channels, Items ...`) and that you have a MQTT broker (preferably Mosquitto) yet running. 
+We focus here on the rtl_433 side and assume you are familiar with [openHAB](https://www.openhab.org/) and its basic concepts (`Things, Channels, Items ...`) and that you have a MQTT broker (preferably Mosquitto) running. 
 
 ## 1. Getting the devices received by rtl_433
-When starting with rtl_433 the first thing probably is to check, if the device is already "known" to rtl_433 and has a dedicated decoder implemented.
+When starting with rtl_433 the first thing to check is whether the device is already "known" to rtl_433 and has a dedicated decoder implemented.
 If so, we can simply read values from this device by specifying the right protocol.
 
 As an example of this kind of devices we use a `Globaltronic GT-WT02`, a simple temperature/humidity transmitter sold with different weather stations.
@@ -24,8 +24,8 @@ Channel   : 1            Battery   : OK            Button    : 0             Tem
 ^CSignal caught, exiting!
 ```
 
-The second type of device is not directly supported by the rtl_433 and has none built-in decoder yet.
-Fortunately, many of such devices can be decoded by a so-called "flex decoder" though.
+The second type of device is not directly supported by the rtl_433 and has no built-in decoder yet.
+Fortunately, many such devices can be decoded by a so-called "flex decoder".
 
 Our example here is a cheap EV1527-base motion detector. To get notifications from it, we specify a _flex decoder specification_ like this:
 
@@ -47,7 +47,7 @@ model     : EV1527-PIR count     : 25           num_rows  : 25            len   
 Good. Messages from "unsupported" motion detector can be received too.
 
 ## 2. Publish output to MQTT
-MQTT is the "swiss army knife" to integrate IoT components via simple attribute/value peers ("topics"). These topics are _published_ to a "MQTT broker".
+MQTT is the "swiss army knife" to integrate IoT components via simple attribute/value peers ("topics"). These topics are _published_ to an "MQTT broker".
 
 Clients interested in these topics can _subscribe_ to them.
 
@@ -55,7 +55,7 @@ We choose the MQTT output by the `-F mqtt://....` option, e.g.:
 
 `-F mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/`
 
-and check, if the output is sent to the broker:
+and check whether the output is sent to the broker:
 
 ```
 #rtl_433 -R 0 -X "n=EV1527-PIR,m=OOK_PWM,s=400,l=1200,g=1500,r=12000,repeats>=4,rows=25,unique" -F mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/
@@ -78,7 +78,7 @@ sensors/rtl_433//data 1234567
 Well - works too. We get topics created for our motion sensor....
 
 ## 3. Prettifying the output
-To simplify the consumption of the published content by openHAB (as well as by other MQTT clients) it helps a lot, if we slightly modify or format the topics:
+To simplify the consumption of the published content by openHAB (as well as by other MQTT clients) it helps a lot if we slightly modify or format the topics:
 
 ```
 -F mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/P[protocol:255]/C[channel:0] -M newmodel -M protocol -M time:iso
@@ -92,11 +92,11 @@ This does the following:
 
 `[protocol:255]`... placeholder for the protocol number if defined, otherwise set to "255"
 
-`[channel:0]`... placeholder for the channel id if defined, otherwise set to "0"
+`[channel:0]`... placeholder for the channel ID if defined, otherwise set to "0"
 
-`-M time:iso` ... generate time topics which can be directly send to openHAB's `DateTime`items
+`-M time:iso` ... generate time topics which can be directly sent to openHAB's `DateTime`items
 
-Put this all together in one command line gives us: 
+Putting this all together in one command line gives us: 
 
 ```
 rtl_433 -R 25 -X "n=EV1527-PIR,m=OOK_PWM,s=400,l=1200,g=1500,r=12000,repeats>=4,rows=25,unique" -F mqtt://localhost:1883,retain=0,devices=sensors/rtl_433/P[protocol:255]/C[channel:0] -M newmodel -M protocol -M time:iso
@@ -141,8 +141,8 @@ The command line got pretty long meanwhile. This is neither easy to read nor to 
 Luckily we can put all that configuration stuff into a configuration file.
 A sample is provided along with the rtl_433.
 
-Rtl_433 is looking for it (`rtl_433.conf`) by default in different locations.
-If we put our configfile in one of these default locations, we even don't need to specify the file at launch, rtl_433 will honor it. If you store it somewhere else or use a different name you can pass it by the `-c <path/configfile>`.
+Rtl_433 looks for it (`rtl_433.conf`) by default in different locations.
+If we put our configfile in one of these default locations, we don't even need to specify the file at launch, rtl_433 will honor it. If you store it somewhere else or use a different name you can pass it by the `-c <path/configfile>`.
 
 Let's copy the sample config file to _/etc/rtl_433/rtl_433.conf_ :
 
@@ -186,7 +186,7 @@ You may have noticed the two `get=` statements in the flex decoder which have be
 You certainly want to have rtl_433 starting automatically every time your system boots.
 Systemd can do this for us...
 
-Create the _/etc/systemd/system/rtl_433-mqtt.service_ with that content:
+Create the _/etc/systemd/system/rtl_433-mqtt.service_ with this content:
 
 ```
 # more /etc/systemd/system/rtl_433-mqtt.service
@@ -235,15 +235,15 @@ Bridge mqtt:broker:MY-MQTT "MQTT Broker" @ "Central functions" [
     }
 }
 ```
-Now you likely see, why we publish a `command==OPEN` when motion is detected:
+Now you likely see why we publish a `command==OPEN` when motion is detected:
 
 The motion1-channel is of type `contact` which supports just the two states `OPEN` and `CLOSED`.
-Diretly sending `OPEN` makes it easy to configure without any further logic to translate (see: [transformations](https://www.openhab.org/addons/bindings/mqtt.generic/#incoming-value-transformation)) other values to `OPEN`.
+Directly sending `OPEN` makes it easy to configure without any further logic to translate (see: [transformations](https://www.openhab.org/addons/bindings/mqtt.generic/#incoming-value-transformation)) other values to `OPEN`.
 
 _You might need to restart the MQTT binding at this point._ 
 
 ## 7. Configure the matching openHAB items
-Now we are going to link the configured channels to the real items which we can use in rules or UI's:
+Now we are going to link the configured channels to the real items which we can use in rules or UIs:
 ```
 Number Temp1 	"Temperature [%.1f °C]" <temperature>   { channel="mqtt:topic:MY-MQTT:RTL_433:temp"}
 Number Hum1 	"Humidity [%d %%rH]"  	<humidity> 	{ channel="mqtt:topic:MY-MQTT:RTL_433:hum"}
