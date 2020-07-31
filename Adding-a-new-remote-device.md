@@ -55,9 +55,9 @@ Your changes are now in the HEAD of your local working copy. To send those chang
 
 *Further Notes:*
 
-*Periodically you will want to synchronise your local repos with https://github.com/merbannan/rtl_433_tests.git*
+*Periodically you will want to synchronise your local repos with https://github.com/merbanan/rtl_433_tests.git*
 
-**git remote add merbanan https://github.com/merbannan/rtl_433_tests.git**
+**git remote add merbanan https://github.com/merbanan/rtl_433_tests.git**
 
 **git pull merbanan**
 
