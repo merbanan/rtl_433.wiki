@@ -1,6 +1,6 @@
 Ensure you're pushing rtl_433 to your MQTT server.
 
-`mqtt://192.168.1.100:1883,user=mqttuser,pass=mqttuserpassword,retain=0,devices=rtl_433[/model][/subtype][/channel][/id]"`
+`-F mqtt://192.168.1.100:1883,user=mqttuser,pass=mqttuserpassword,retain=0,devices=rtl_433[/model][/subtype][/channel][/id]"`
 
 With rtl_433 publishing to your MQTT server, ensure you cover the following attributes:
 
