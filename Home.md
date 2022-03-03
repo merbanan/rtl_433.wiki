@@ -6,6 +6,6 @@
 
 ## How to...
 * [[Add a new remote device|Adding a new remote device]]
-* [[Decipher a new device and write a decoder|digitech_xc0324.README]]
+* [[Decipher a new device and write a decoder|Decipher a new device and write a decoder]]
 * [[How-to-integrate-rtl_433-sensors-into-openHAB-via-MQTT]]
 * [[View a saved cu8 file|View-a-saved-cu8-file]]
