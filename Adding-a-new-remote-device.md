@@ -102,7 +102,7 @@ The src/devices/<protocolname>.c file will contain two main things: the decoding
 
 It's suggested to start from an existing protocol and replicate the code structure. Let's examine for example the [Cavius](https://github.com/merbanan/rtl_433/blob/master/src/devices/cavius.c) protocol
 
-# The Cavius protocol
+## The Cavius protocol
 In order to better understand the structure, let's start from the bottom
 
 
@@ -116,7 +116,54 @@ In order to better understand the structure, let's start from the bottom
         .reset_limit = 1000,
         .decode_fn   = &cavius_decode,
         .fields      = output_fields,
-};```
+};
+```
+
+This is the same data as the flex protocol -X option. Will be used by rtl_433 to properly decode the packet and prepare the structures used by the custom decoder functions
+
+Proceeding from the bottom, we find the output fields from the decoder
+
+```
+static char *output_fields[] = {
+        "model",
+        "id",
+        "battery_ok",
+        "net_id",
+        "message",
+        "text",
+        "mic",
+        NULL,
+};
+```
+
+The goal in writing a decoder is to properly fill all the necessary fields, using the proper formatting.
+
+Going back to the beginning of the file now, we have the main decoding function, which will be called by rtl_433 when a signal with the right format is found
+
+`static int cavius_decode(r_device *decoder, bitbuffer_t *bitbuffer)`
+
+Then a series of functions are called to start parsing the bitbuffer structure, starting from `bitbuffer_search(bitbuffer, 0, 0, preamble, sizeof(preamble) * 8)` to find the preamble and the start of the actual packet, then followed by a decoding function like `bitbuffer_manchester_decode(bitbuffer, 0, bit_offset, &databits, 11 * 8)` or `bitbuffer_extract_bytes(bitbuffer, 0, bit_offset, b1, sizeof(b1) * 8)`. Refer to [bitbuffer.h](https://github.com/merbanan/rtl_433/blob/master/include/bitbuffer.h) for a list of all decoding functions.
+
+Once you have all your data processed and converted, it's time to format it with
+
+```
+    /* clang-format off */
+    data = data_make(
+            "model",        "",             DATA_STRING, "Cavius-Security",
+            "id",           "Device ID",    DATA_INT,    sender_id,
+            "battery_ok",   "Battery",      DATA_INT,    !batt_low,
+            "net_id",       "Net ID",       DATA_INT,    net_id,
+            "message",      "Message",      DATA_INT,    message,
+            "text",         "Description",  DATA_STRING, text,
+            "mic",          "Integrity",    DATA_STRING, "CRC",
+            NULL);
+    /* clang-format on */
+```
+
+Note how the first column is identical to the `static char *output_fields[]` previously encountered. rtl_433 offers a wide range of formatting functions.
+
+Finally call `decoder_output_data(decoder, data);` to output the data, and return from the function with `return 1`. In case of problems, return one of the errors like DECODE_FAIL_MIC, defined in [r_device.h](https://github.com/merbanan/rtl_433/blob/master/include/r_device.h)
+
 
 # How to upload the new device driver to your forked repository and request a pull request
 
