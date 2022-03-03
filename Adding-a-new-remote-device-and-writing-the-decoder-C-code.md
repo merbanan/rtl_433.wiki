@@ -102,7 +102,7 @@ The src/devices/<protocolname>.c file will contain two main things: the decoding
 
 It's suggested to start from an existing protocol and replicate the code structure. Let's examine for example the [Cavius](https://github.com/merbanan/rtl_433/blob/master/src/devices/cavius.c) protocol
 
-## The Cavius protocol
+## The Cavius protocol example
 In order to better understand the structure, let's start from the bottom
 
 
