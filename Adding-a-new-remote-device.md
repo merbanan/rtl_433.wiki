@@ -90,6 +90,33 @@ Units of _limit data are in microseconds, and values are given by the -a option.
 
 ### Appropriate short, long and reset limits
 
+# How to add the decoder and write new code
+
+To add a device to rtl_433 the procedure is simple:
+
+* create a <protocolname>.c file in src/devices
+* declare the new decoder in include/rtl_433_devices.h, adding towards the end a line with `DECL(protocolname) \`
+* add the newly created protocolname.c file to src/CMakeLists.txt, in alphabetical order together with the other protocols
+
+The src/devices/<protocolname>.c file will contain two main things: the decoding function itself and a r_device structure configuring the device and indicating, among other things, the modulation (and therefore the demodulator to use) and a 1st level of encoding.
+
+It's suggested to start from an existing protocol and replicate the code structure. Let's examine for example the [Cavius](https://github.com/merbanan/rtl_433/blob/master/src/devices/cavius.c) protocol
+
+# The Cavius protocol
+In order to better understand the structure, let's start from the bottom
+
+
+```r_device cavius = {
+        .name        = "Cavius smoke, heat and water detector",
+        .modulation  = FSK_PULSE_PCM,
+        .short_width = 206,
+        .long_width  = 206,
+        .sync_width  = 2700,
+        .gap_limit   = 1000,
+        .reset_limit = 1000,
+        .decode_fn   = &cavius_decode,
+        .fields      = output_fields,
+};```
 
 # How to upload the new device driver to your forked repository and request a pull request
 
