@@ -97,7 +97,6 @@ To add a device to rtl_433 the procedure is as follows:
 * create a <protocolname>.c file in src/devices
 * declare the new decoder in include/rtl_433_devices.h, adding towards the end a line with `DECL(protocolname) \`
 * add the newly created protocolname.c file to src/CMakeLists.txt, in alphabetical order together with the other protocols
-* add protocolname.c to vs15/rtl_433.vcxproj vs15/rtl_433.vcxproj.filters using the proper format (copy from other decoders)
 
 The src/devices/<protocolname>.c file will contain two main things: the decoding function itself and a r_device structure configuring the device and indicating, among other things, the modulation (and therefore the demodulator to use) and a 1st level of encoding.
 
