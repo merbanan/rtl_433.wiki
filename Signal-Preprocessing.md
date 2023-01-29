@@ -3,7 +3,7 @@
 GNU Radio can be used to preprocess and display the signal sent to `rtl_433`. This can be helpful when process IQ samples from a HackRF.
 The HackRF has a minimum sample rate (bandwidth) of [2 Msps](https://hackrf.readthedocs.io/en/latest/hackrf_one.html?highlight=supported%20sample%20rates) and has a significant DC offset spike, which seems to cause `rtl_433` to fail to detect weak signals.
 In this case, it is beneficial to preprocess the signal before sending it into `rtl_433`.
-NU Radio can be used for this. The trick is to create a named pipe and set GNU Radio to output to that pipe.
+GNU Radio can be used for this. The trick is to create a named pipe and set GNU Radio to output to that pipe.
 Then, use the `-r` option in  `rtl_433` to read from that named pipe.
 Because of the behavior of a named pipe, `rtl_433` won't read off the end of the pipe and exit when finished like it would when reading from a file.
 Instead, it will block as it waits for more samples from GNU radio. Moreover, no data is saved to disk with this method.
