@@ -35,7 +35,7 @@ Add signals by creating a directory with the protocol name and then add the gfil
 
 E.g tests/prologue/01
 
-using **rtl_433 -a -S unknown** record samples to the new directory path.
+using **rtl_433 -S unknown** record samples to the new directory path.
 
 ### Prepare
 
@@ -74,7 +74,7 @@ To add a new remote device specification, you will need to implement the callbac
 Using a program called Audacity [http://www.audacityteam.org/ ](http://www.audacityteam.org/ ) import the signal as raw_data and have a look at the waveform to determine if it using OOK or FSK modulation.
 
 Find out the timings/limits for short and long pulses.
-Units of _limit data are in microseconds, and values are given by the -a option.
+Units of _limit data are in microseconds, and values are given by the -A option.
 
     .name           = "Rubicson Temperature Sensor",
     .modulation     = OOK_PULSE_PPM_RAW,
