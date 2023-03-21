@@ -2,4 +2,4 @@ Other topics related to `rtl_433` that might be of interest to those who use `rt
 
 * [rtl_watch](https://github.com/hdtodd/rtl_watch): Real-time monitor of devices seen by `rtl_433`.  Catalogs devices seen, counts the number of packets observed from each and their signal-to-noise characteristics, updating display in real time.
 * [DNR](https://github.com/hdtodd/DNT): A Python program to display temperatures from thermometer remote sensors in your neighborhood
-* [rtl_snr](http://github.com/hdtodd/rtl_snr): A program to catalog and characterize remote sensors in your neighborhood
+* [rtl_433_stats](https://github.com/hdtodd/rtl_433_stats): Catalog and characterize the ISM devices that broadcast in your neighborhood.  `rtl_snr` analyzes the `rtl_433` JSON log file to list the devices in your neighborhood that `rtl_433` has recognized.  The summary list includes a count of events broadcast, average signal-to-noise ratio, time between transmissions, radio frequencies, and packets-per-transmission, which might help identify those devices closest in proximity.
