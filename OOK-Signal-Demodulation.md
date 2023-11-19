@@ -1,5 +1,5 @@
 The method use to demodulate the OOK signals in rtl_433 is quite simple. 
-First we define how the OOK signal model looks like. And how it is 
+First we define how the OOK signal model appears and how it is 
 transmitted. 
 
 `s(t) = A*sin(2*pi*f*t)`
