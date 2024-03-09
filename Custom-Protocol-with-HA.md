@@ -3,12 +3,12 @@ Adding your own custom device is easy (YMMV), and extremely satisfying (IMHO).  
 For example, I wanted to integrate a Wonderful Home D10 doorbell into Home Assistant, but the device was not natively supported by rtl_433, so I created a custom integration.  
 
 First step:  Research your device's frequency.  I'd advise you take advantage of public FCC documentation.  In my application, the frequency was 433875000 Mhz, so I created a file here: /homeassistant/rtl_433/rtl_Spa.conf.template with the following:
-`output kv
+``output kv`
 
-output mqtt://192.168.1.100:1883,user=<username>,pass=<password>
+`output mqtt://192.168.1.100:1883,user=<username>,pass=<password>`
 
-frequency 433875000
-analyze_pulses true`
+`frequency 433875000`
+`analyze_pulses true``
 
 Obviously you need to replace the IP address, username, password, and frequency with the particulars of your configuration and device.
 
