@@ -45,12 +45,15 @@ https://github.com/wizardyesterday/RtlSdrDiags/blob/master/doc/agcResearch/READM
 
 \halfbaked This seems to be about detection code running on IQ samples, where it does not insist on signals being nearly full scale, by finding the thresholds dynamically.  \todo Explain this for real when clear!
 
-## `-Y magest`
-
 ## `-g N`
 
 See https://triq.org/rtl_433/OPERATION.html#input-gain
 
 For RTL-SDR, 0 for automatic gain, other values for specific gains.
 \todo Explain which part in a dongle this applies to.
+
+## `-t digital_agc=1`
+
+\todo Figure out what gain stage this affects, and how.
+
 
