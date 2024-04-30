@@ -2,6 +2,8 @@
 
 This page is about gain control, including automatic gain control, of the various radio hardware one might use, as well as processing within `rtl_433`.   It assumes a basic command of the concept of gain, and of dB, but does not assume familiarity with the block diagram and receiver operating theory of any particular hardware.
 
+This page presumes that one is running an up-to-date version of `rtl_433`.  Because there are not frequent releases, this more or less means git from within 30 days.
+
 This page is very much a work in progress and quite unbaked.  So far, it doesn't really attempt to discuss direct-sampling mode, or other than RTL-SDR.
 
 # RTL-SDR dongles
