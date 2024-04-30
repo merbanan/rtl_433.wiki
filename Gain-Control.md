@@ -69,6 +69,6 @@ Note that many signals will have signal strengths that are just below 0 (full sc
 
 ## `-t digital_agc=1`
 
-Set the digital AGC on (default off) for the RTL2832.  \todo There's an implication that there is no analog variable gain in the RTL2832 - confirm and give a atasheet reference.   Conventional wisdom is that this mode probably should not be used.
+Set the digital AGC on (default off) for the RTL2832.  \todo There's an implication that there is no analog variable gain in the RTL2832 - confirm and give a datasheet reference.  Conventional wisdom is that this mode probably should not be used, but published data from rigorous experiments is lacking.
 
 
