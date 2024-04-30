@@ -57,7 +57,9 @@ See https://triq.org/rtl_433/OPERATION.html#input-gain
 For RTL-SDR, 0 for automatic gain, other values for specific gains.
 \todo This is very likely for the tuner gain, but confirm.
 
-\todo There is apparently a fixed set of allowable gains, and it is not clear what happens if you ask for one that is not in the set.  Explain.
+There is a fixed set of allowable gains, which is queried.  A user-requested gain is then replaced with a value from that set which is the smallest value that is >=, except that a very large requested gain gets the max value.
+
+It is not clear if the AGC range is larger than, smaller than, or equal to the set of manual gains.
 
 Note that many signals will have signal strengths that are just below 0 (full scale), and about-0.5 is typical.   This more or less means that the AGC put the signal in the right place.   This then means that the noise value for that packet should be interpreted as relative to the signal; there is no absolute calibration with AGC enabled.
 
