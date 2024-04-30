@@ -3,6 +3,7 @@
 ## Technical Details
 * [[OOK Signal Demodulation]]
 * [[Frequency Details]]
+* [[Gain Control]]
 
 ## How to...
 * [[Adding a new remote device and writing the decoder C code|Adding a new remote device and writing the decoder C code]]
