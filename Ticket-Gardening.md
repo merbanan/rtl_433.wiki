@@ -2,13 +2,19 @@
 
 This page contains information about how to deal with the issue tracker.
 
+## Decoder Work
+
+Decoder issues that have useful information, but no active work and no expectation of work, can be linked into
+https://github.com/merbanan/rtl_433/wiki/Decoder-Issues-with-Some-Useful-Information
+as they are closed.
+
 ## Defects
 
 When there is a defect, the issue should remain until it is fixed in master, even if there is a PR
 
-## Enahncements
+## Enhancements
 
-When there is an enhancement request, then when there is a PR that more or less fully is intended to address it, the issue should be clsoed.  Users are therefore expected to look through PRs as well as issue to see if "new driver" is a dup.
+When there is an enhancement request, then when there is a PR that more or less fully is intended to address it, the issue should be closed.  Users are therefore expected to look through PRs as well as issue to see if "new driver" is a dup.
 
 ## Questions
 
