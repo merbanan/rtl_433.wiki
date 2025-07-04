@@ -48,6 +48,8 @@ multiply the I and Q data we multiply noise which will result in high
 frequency data. Because of all this and that we only want/need the DC 
 part of the signal we add a low pass filter to R(t). 
 
+**NOTE: The links below no longer work.   Please open an issue if you have the bits that used to be there, so we can host it elsewhere.**
+
 Here is a picture of how a good quality signal look like before the low 
 pass filter. 
 
