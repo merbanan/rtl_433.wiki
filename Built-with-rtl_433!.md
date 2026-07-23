@@ -9,3 +9,4 @@ This page offers a list of tools built with rtl_433 as their foundations.  These
 - [rtl_433_ESP](https://github.com/merbanan/rtl_433/issues/2347): port enables OOK device decoders running on a ESP32.
 - [rtl_433_discoverandsubmit](https://github.com/dewgenenny/rtl_433_discoverandsubmit): A command-line utility to connect to an MQTT server, listen to rtl_433 events, and allow users to generate auto-discovery configurations for Home Assistant for the devices they choose.
 - [and433](https://github.com/SarahRoseLives/and433): An Android app for decoding 433 MHz RF signals natively using an RTL-SDR dongle connected via USB OTG.
+- [rtl-433-hass](https://rtl-433-hass.github.io/): A Home Assistant app to run rtl_433, and an integration to obtain decodes from rtl_433's http interface and create devices and entities in Home Assistant
